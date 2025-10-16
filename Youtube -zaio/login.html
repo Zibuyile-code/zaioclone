@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <title>Login - YouTube Clone</title>
+  <script>
+    // Dark mode functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const darkModeToggle = document.getElementById('dark-mode-toggle');
+      const body = document.body;
+      
+      // Check for saved theme preference or default to light mode
+      const currentTheme = localStorage.getItem('theme') || 'light';
+      body.setAttribute('data-theme', currentTheme);
+      
+      // Update toggle icon based on current theme
+      if (currentTheme === 'dark') {
+        darkModeToggle.textContent = 'light_mode';
+      }
+      
+      darkModeToggle.addEventListener('click', function() {
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        // Update toggle icon
+        darkModeToggle.textContent = newTheme === 'dark' ? 'light_mode' : 'dark_mode';
+      });
+
+      // Login form functionality
+      const loginForm = document.getElementById('loginForm');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const errorMessage = document.getElementById('errorMessage');
+
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+        
+        // Basic validation
+        if (!email || !password) {
+          showError('Please fill in all fields');
+          return;
+        }
+        
+        if (!isValidEmail(email)) {
+          showError('Please enter a valid email address');
+          return;
+        }
+        
+        if (password.length < 6) {
+          showError('Password must be at least 6 characters long');
+          return;
+        }
+        
+        // Simulate login process
+        showSuccess('Login successful! Redirecting...');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1500);
+      });
+
+      function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.className = 'error-message show';
+        setTimeout(() => {
+          errorMessage.className = 'error-message';
+        }, 3000);
+      }
+
+      function showSuccess(message) {
+        errorMessage.textContent = message;
+        errorMessage.className = 'success-message show';
+      }
+
+      function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+      }
+    });
+  </script>
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <div class="logo">
+        <img src="https://www.vectorlogo.zone/logos/youtube/youtube-ar21.svg" alt="YouTube">
+      </div>
+      <div class="navigation-icons">
+        <i class="material-icons" id="dark-mode-toggle">dark_mode</i>
+      </div>
+    </div>
+
+    <div class="login-content">
+      <div class="login-card">
+        <h1>Sign in</h1>
+        <p>to continue to YouTube</p>
+        
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+          </div>
+          
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember">
+              <span class="checkmark"></span>
+              Remember me
+            </label>
+            <a href="#" class="forgot-password">Forgot password?</a>
+          </div>
+          
+          <button type="submit" class="login-btn">Sign in</button>
+          
+          <div id="errorMessage" class="error-message"></div>
+        </form>
+        
+        <div class="login-footer">
+          <p>Don't have an account? <a href="#" class="signup-link">Sign up</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <title>YouTube Clone</title>
+  <script>
+    // Dark mode functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const darkModeToggle = document.getElementById('dark-mode-toggle');
+      const body = document.body;
+      
+      // Check for saved theme preference or default to light mode
+      const currentTheme = localStorage.getItem('theme') || 'light';
+      body.setAttribute('data-theme', currentTheme);
+      
+      // Update toggle icon based on current theme
+      if (currentTheme === 'dark') {
+        darkModeToggle.textContent = 'light_mode';
+      }
+      
+      darkModeToggle.addEventListener('click', function() {
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        // Update toggle icon
+        darkModeToggle.textContent = newTheme === 'dark' ? 'light_mode' : 'dark_mode';
+      });
+
+      // Video navigation function
+      window.playVideo = function(videoId, title, channel, views, date) {
+        const url = `video-player.html?v=${videoId}&title=${encodeURIComponent(title)}&channel=${encodeURIComponent(channel)}&views=${encodeURIComponent(views)}&date=${encodeURIComponent(date)}`;
+        window.location.href = url;
+      };
+    });
+  </script>
+</head>
+
+<body>
+  <div class="navbar">
+    <div class="logo">
+      <i class="material-icons">view_headline</i>
+      <img src="https://www.vectorlogo.zone/logos/youtube/youtube-ar21.svg" alt="">
+    </div>
+    <div class="searchbar">
+      <form class="search">
+        <input type="text" placeholder="Search"/>
+        <button><i class="material-icons">search</i></button>
+      </form>
+      <i class="material-icons">keyboard_voice</i>
+    </div>
+    <div class="navigation-icons">
+      <i class="material-icons" id="dark-mode-toggle">dark_mode</i>
+      <i class="material-icons">video_call</i>
+      <i class="material-icons">apps</i>
+      <i class="material-icons">notifications</i>
+      <a href="login.html" class="login-link">
+        <i class="material-icons">account_circle</i>
+      </a>
+    </div>
+  </div>
+
+  <div class="mainbody">
+    <!-- Sidebar -->
+    <div class="categories">
+      <div class="category-section">
+        <span class="category active">
+          <i class="material-icons">home</i>
+          Home
+        </span>
+        <span class="category">
+          <i class="material-icons">explore</i>
+          Explore
+        </span>
+        <span class="category">
+          <i class="material-icons">subscriptions</i>
+          Subscriptions
+        </span>
+      </div>
+      <div class="category-section">
+        <span class="category">
+          <i class="material-icons">video_library</i>
+          Library
+        </span>
+        <span class="category">
+          <i class="material-icons">history</i>
+          History
+        </span>
+        <span class="category">
+          <i class="material-icons">video_label</i>
+          Your videos
+        </span>
+        <span class="category">
+          <i class="material-icons">watch_later</i>
+          Watch later
+        </span>
+        <span class="category">
+          <i class="material-icons">expand_more</i>
+          Show more
+        </span>
+      </div>
+      <div class="category-section">
+        <p class="category_heading">SUBSCRIPTIONS</p>
+        <span class="category">
+          <i class="material-icons">account_circle</i>
+          With The Perrys
+        </span>
+        <span class="category">
+          <i class="material-icons">account_circle</i>
+          BibleProject
+        </span>
+        <span class="category">
+          <i class="material-icons">account_circle</i>
+          Desiring God
+        </span>
+        <span class="category">
+          <i class="material-icons">account_circle</i>
+          Mpoomy Ledwaba
+        </span>
+        <span class="category">
+          <i class="material-icons">account_circle</i>
+          That Husband Podcast
+        </span>
+      </div>
+      <div class="category-section">
+        <span class="category">
+          <i class="material-icons">sports_esports</i>
+          Gaming
+        </span>
+        <span class="category">
+          <i class="material-icons">sensors</i>
+          Live
+        </span>
+        <span class="category">
+          <i class="material-icons">sports_esports</i>
+          Sport
+        </span>
+        <span class="category">
+          <i class="material-icons">settings</i>
+          Settings
+        </span>
+        <span class="category">
+          <i class="material-icons">history</i>
+          Report History
+        </span>
+        <span class="category">
+          <i class="material-icons">help</i>
+          Help
+        </span>
+        <span class="category">
+          <i class="material-icons">feedback</i>
+          Send feedback
+        </span>
+      </div>
+      <div class="categories-footer">
+        <div class="footer-section">
+          <span>About</span>
+          <span>Press</span>
+          <span>Copyright</span>
+          <span>Contact Us</span>
+          <span>Creator</span>
+          <span>Advertise</span>
+          <span>Developers</span>
+        </div>
+        <div class="footer-section">
+          <span>Terms</span>
+          <span>Privacy</span>
+          <span>Policy & Safety</span>
+          <span>How YouTube works</span>
+          <span>Test new features</span>
+        </div>
+        <span class="copyright">
+          &copy; 2025 YouTube Clone by Zibuyile Sithagu
+        </span>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <div class="category-tabs">
+        <button class="category-tab active">All</button>
+        <button class="category-tab">Music</button>
+        <button class="category-tab">Podcasts</button>
+        <button class="category-tab">Thunder</button>
+        <button class="category-tab">Jazz</button>
+        <button class="category-tab">Jackie Hill Perry</button>
+        <button class="category-tab">Desiring God</button>
+        <button class="category-tab">Gospel</button>
+        <button class="category-tab">Live</button>
+        <button class="category-tab">Mixes</button>
+        <button class="category-tab">Lerato Nxumalo</button>
+        <button class="category-tab">Contemporary Gospel</button>
+        <button class="category-tab">Mpoomy Ledwaba</button>
+        <button class="category-tab">DevsOps
+        </button>
+      </div>
+    <div class="videos">
+      <!-- That Husband Podcast -->
+  <div class="video" onclick="playVideo('KJrSaiGm2hU', 'What Happens When a Man Loves Right, With No Fear & No Apologies | Una Rams', 'That Husband Podcast', '8.7K views', '1 week ago')">
+    <div class="thumbnail">
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/KJrSaiGm2hU" title="What Happens When a Man Loves Right, With No Fear & No Apologies | Una Rams" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="details">
+      <div class="profile">
+        <img src="https://yt3.ggpht.com/8ipDuQHK7m9cyyLy0IZUSyWQfF-UYJW5hkOomR2IcBYOx52K1Snrbx8_K6AgvdiShQsFpqcaU1I=s68-c-k-c0x00ffffff-no-rj" alt="That Husband Podcast">
+      </div>
+      <div class="video-title">
+        <p>What Happens When a Man Loves Right, With No Fear & No Apologies | Una Rams</p>
+        <div class="posted-by">
+          <span>That Husband Podcast</span>
+          <div class="views-date">
+            <span>8.7K views</span>.<span>1 week ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mpoomy Ledwaba -->
+  <div class="video">
+    <div class="thumbnail">
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/kjiJluoHZ4k" title="How Did We Get Here: @MpoomyLedwaba on Healing, Faith & Purpose" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="details">
+      <div class="profile">
+        <img src="https://yt3.ggpht.com/77XBe0zmWT0ncPDxf-086zdFr2hKt60pkF3a-l4SKfmplCCrkzG5-olQkjykCh5cYeuA76iEOUI=s68-c-k-c0x00ffffff-no-rj" alt="Mpoomy Ledwaba">
+      </div>
+      <div class="video-title">
+        <p>How Did We Get Here: @MpoomyLedwaba on Healing, Faith & Purpose</p>
+        <div class="posted-by">
+          <span>Mpoomy Ledwaba</span>
+          <div class="views-date">
+            <span>2.1K views</span>.<span>2 weeks ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desiring God -->
+  <div class="video">
+    <div class="thumbnail">
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/-cRkUt4glaE" title="'How God Made Me Happy in Him': John Piper's Journey to Joy" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="details">
+      <div class="profile">
+        <img src="https://yt3.ggpht.com/ytc/AIdro_mtBF1-QufP6iMSqhv7yoCHDX6ggMbqzIwLScE8audgCaI=s68-c-k-c0x00ffffff-no-rj" alt="Desiring God">
+      </div>
+      <div class="video-title">
+        <p>'How God Made Me Happy in Him': John Piper's Journey to Joy</p>
+        <div class="posted-by">
+          <span>Desiring God</span>
+          <div class="views-date">
+            <span>1.2M views</span>.<span>3 years ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- That Husband Podcast - Last Week Episode -->
+  <div class="video">
+    <div class="thumbnail">
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/hTruySD2VFI" title="I Paid Lobola With My First Pay Cheque, Got Married, Then Buried My Sister a Week Later | Papi Luu" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="details">
+      <div class="profile">
+        <img src="https://yt3.ggpht.com/8ipDuQHK7m9cyyLy0IZUSyWQfF-UYJW5hkOomR2IcBYOx52K1Snrbx8_K6AgvdiShQsFpqcaU1I=s68-c-k-c0x00ffffff-no-rj" alt="That Husband Podcast">
+      </div>
+      <div class="video-title">
+        <p>I Paid Lobola With My First Pay Cheque, Got Married, Then Buried My Sister a Week Later | Papi Luu</p>
+        <div class="posted-by">
+          <span>That Husband Podcast</span>
+          <div class="views-date">
+            <span>Last week</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lerato Nxumalo -->
+  <div class="video">
+    <div class="thumbnail">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/glqYX7XANeE?si=ALEVdcNYYz886KNF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="details">
+      <div class="profile">
+        <img src="https://yt3.ggpht.com/XQ9wQprhDQGBssQDis-6BEFEGkY8-N2GKKNuxObSDmckg_TQsHf2okzh0YWhenfxLXroWDEGVQ=s68-c-k-c0x00ffffff-no-rj" alt="Lerato Nxumalo">
+      </div>
+      <div class="video-title">
+        <p>My intimate wedding vlog PT 1 | 12 guests | I did my own makeup | My dream day</p>
+        <div class="posted-by">
+          <span>Lerato Nxumalo</span>
+          <div class="views-date">
+            <span>121K views</span>.<span>1 week ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shudu Musida -->
+  <div class="video">
+    <div class="thumbnail">
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/Jyhh9fstC-U" title="Episode 8: When the Habit Becomes the Hook: Alcohol & the Addicted Brain" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="details">
+      <div class="profile">
+        <img src="https://yt3.ggpht.com/E2Hi-uPPo5zmAmlmUy2strKMcs7umJ2875nPVhx8HnWAfU7VUNt6ggQed5m4CkFy0sVE_UJL=s68-c-k-c0x00ffffff-no-rj" alt="Shudu Musida">
+      </div>
+      <div class="video-title">
+        <p>Episode 8: When the Habit Becomes the Hook: Alcohol & the Addicted Brain</p>
+        <div class="posted-by">
+          <span>Shudu Musida</span>
+          <div class="views-date">
+            <span>55K views</span>.<span>2 months ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voddie Baucham -->
+  <div class="video">
+    <div class="thumbnail">
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/YfIvK1IeyAI" title="What is the Gospel? Voddie Baucham LAYS IT DOWN" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="details">
+      <div class="profile">
+        <img src="https://yt3.ggpht.com/-5zsAh0kzKULj069QC9ss8AXMBr4dddhfb49luHHpcvZdqQri-j0OHQ5AJK1QS6_enQZ4HbErJc=s68-c-k-c0x00ffffff-no-rj" alt="Voddie Baucham">
+      </div>
+      <div class="video-title">
+        <p>What is the Gospel? Voddie Baucham LAYS IT DOWN</p>
+        <div class="posted-by">
+          <span>Voddie Baucham</span>
+          <div class="views-date">
+            <span>1.2M views</span>.<span>5 years ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CeCe Winans -->
+  <div class="video">
+    <div class="thumbnail">
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/vWNZcFrxvt8" title="CeCe Winans + Roman Collins Sing 'Goodness of God' - American Idol 2024" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="details">
+      <div class="profile">
+        <img src="https://yt3.ggpht.com/-ad0a-lewoiNRe0kw3iLqJFI-eNoFv-vBVNEhCahlOA8UbseEGnHe9YRAYQ3Fb1nDx0oXar92w=s88-c-k-c0x00ffffff-no-rj" alt="CeCe Winans">
+      </div>
+      <div class="video-title">
+        <p>CeCe Winans + Roman Collins Sing 'Goodness of God'</p>
+        <div class="posted-by">
+          <span>CeCe Winans</span>
+          <div class="views-date">
+            <span>425K views</span>.<span>6 months ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Madison Ryann Ward - Honeycomb (existing) -->
+<div class="video">
+  <div class="thumbnail">
+    <iframe width="100%" height="200" src="https://www.youtube.com/embed/MMPlrprAyyw" title="Madison Ryann Ward - Honeycomb" frameborder="0" allowfullscreen></iframe>
+  </div>
+  <div class="details">
+    <div class="profile">
+      <img src="https://yt3.ggpht.com/ytc/AIdro_n4J7CmJgEY8E6SlRONx32dhZHCa7Nn_CoUpSGLs2F-0uQ=s88-c-k-c0x00ffffff-no-rj" alt="Madison Ryann Ward">
+    </div>
+    <div class="video-title">
+      <p>Madison Ryann Ward - Honeycomb</p>
+      <div class="posted-by">
+        <span>Madison Ryann Ward</span>
+        <div class="views-date">
+          <span>78K views</span>.<span>1 year ago</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- That Husband Podcast -->
+  <div class="video">
+    <div class="thumbnail">
+     <iframe width="560" height="315" src="https://www.youtube.com/embed/3gRrWbCmiEE?si=0x-YsIWABg4MEZDs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="details">
+      <div class="profile">
+        <img src="https://yt3.ggpht.com/8ipDuQHK7m9cyyLy0IZUSyWQfF-UYJW5hkOomR2IcBYOx52K1Snrbx8_K6AgvdiShQsFpqcaU1I=s68-c-k-c0x00ffffff-no-rj" alt="That Husband Podcast">
+      </div>
+      <div class="video-title">
+        <p>The Truth About Male Vulnerability</p>
+        <div class="posted-by">
+          <span>That Husband Podcast</span>
+          <div class="views-date">
+            <span>3.8K views</span>.<span>13 week ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CeCe Winans -->
+<div class="video">
+  <div class="thumbnail">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/5lVwri-0cgM?si=JA1_MxwQRV5eChdp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <div class="details">
+    <div class="profile">
+      <img src="https://yt3.ggpht.com/-ad0a-lewoiNRe0kw3iLqJFI-eNoFv-vBVNEhCahlOA8UbseEGnHe9YRAYQ3Fb1nDx0oXar92w=s88-c-k-c0x00ffffff-no-rj" alt="CeCe Winans">
+    </div>
+    <div class="video-title">
+      <p>CeCe Winans - More Than This // Sanctuary</p>
+      <div class="posted-by">
+        <span>CeCe Winans</span>
+        <div class="views-date">
+          <span>6.8M views</span>.<span>1 year ago</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lerato Nxumalo -->
+  <div class="video">
+    <div class="thumbnail">
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/wdhn498PO_k?si=rvhLd4Y1C3rcWG3f" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="details">
+      <div class="profile">
+        <img src="https://yt3.ggpht.com/XQ9wQprhDQGBssQDis-6BEFEGkY8-N2GKKNuxObSDmckg_TQsHf2okzh0YWhenfxLXroWDEGVQ=s68-c-k-c0x00ffffff-no-rj" alt="Lerato Nxumalo">
+      </div>
+      <div class="video-title">
+        <p>Wedding Dress shopping | I’m becoming Mrs</p>
+        <div class="posted-by">
+          <span>Lerato Nxumalo</span>
+          <div class="views-date">
+            <span>267K views</span>.<span>2 weeks ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>
+</main>
+</div>
+</body>
+</html>
